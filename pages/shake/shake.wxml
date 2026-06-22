@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="bg-glow" />
+
+  <!-- 首次使用引导蒙层 -->
+  <view class="guide-mask" wx:if="{{showGuide}}" bindtap="onDismissGuide">
+    <view class="guide-box">
+      <text class="guide-emoji">📱</text>
+      <text class="guide-title">如何起卦</text>
+      <text class="guide-step">① 心中默念你的问题</text>
+      <text class="guide-step">② 手持手机轻轻摇动</text>
+      <text class="guide-step">③ 感受卦象显现</text>
+      <text class="guide-tip">模拟器可点击☯图标代替摇动</text>
+      <view class="guide-btn">我知道了</view>
+    </view>
+  </view>
+
+  <!-- 方向标题 -->
+  <view class="dir-header">
+    <text class="dir-label">{{dirName}}</text>
+    <text class="guide">心中默想你的问题，然后摇动手机</text>
+  </view>
+
+  <!-- 卦象动画区 -->
+  <view class="gua-area">
+    <!-- 摇前状态（点击也可触发，兼容模拟器） -->
+    <view class="gua-idle" wx:if="{{phase === 'idle'}}" bindtap="onTapShake">
+      <view class="ripple ripple1" />
+      <view class="ripple ripple2" />
+      <view class="ripple ripple3" />
+      <text class="shake-icon">☯</text>
+      <text class="shake-hint">摇一摇 / 点击起卦</text>
+    </view>
+
+    <!-- 铜钱动画 -->
+    <view class="coins-area" wx:if="{{phase === 'casting'}}">
+      <view class="coin-row" wx:for="{{yaoCast}}" wx:key="index">
+        <view class="yao-line {{item.type === 'yang' ? 'yao-yang' : 'yao-yin'}} {{item.lit ? 'yao-lit' : ''}}" />
+      </view>
+      <text class="casting-text">卦象显现中...</text>
+    </view>
+
+    <!-- 卦象结果 -->
+    <view class="gua-reveal" wx:if="{{phase === 'done'}}">
+      <text class="gua-symbol">{{result.gua.symbol}}</text>
+      <text class="gua-name">{{result.gua.name}}</text>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom">
+    <button class="btn-result" wx:if="{{phase === 'done'}}" bindtap="onViewResult">
+      查看卦象解读 →
+    </button>
+    <text class="btn-hint" wx:if="{{phase === 'idle'}}">晃动手机起卦</text>
+  </view>
+</view>

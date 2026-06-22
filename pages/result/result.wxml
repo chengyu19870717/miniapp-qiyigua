@@ -1,0 +1,91 @@
+<scroll-view scroll-y class="page" wx:if="{{gua}}">
+
+  <!-- ① 卦象基础信息 -->
+  <view class="gua-hero {{fortuneClass}}">
+    <view class="gua-halo" />
+    <text class="gua-symbol">{{gua.symbol}}</text>
+    <text class="gua-name">{{gua.name}}</text>
+    <view class="gua-tags">
+      <text class="tag tag-gold">{{gua.nature}}</text>
+      <text class="tag {{fortuneTagClass}}">{{gua.fortune}}</text>
+      <text class="tag tag-gold">{{dirName}}</text>
+    </view>
+    <text class="gua-ci">{{gua.guaCi}}</text>
+  </view>
+
+  <!-- ② 爻象信息 -->
+  <view class="card section">
+    <text class="section-title">爻象</text>
+    <text class="yao-ci">{{yaoCiText}}</text>
+  </view>
+
+  <!-- ③ 严肃解读 -->
+  <view class="card section">
+    <text class="section-title">卦象解读</text>
+    <text class="serious-text">{{gua.desc}}</text>
+  </view>
+
+  <!-- ④ 趣味解读 -->
+  <view class="card section fun-section">
+    <view class="fun-header">
+      <text class="fun-icon">📖</text>
+      <text class="section-title" style="margin-bottom:0">人话版</text>
+      <text wx:if="{{aiFromCache}}" class="ai-badge ai-badge-cache">已缓存</text>
+      <text wx:elif="{{aiOffline}}" class="ai-badge ai-badge-offline">本地解读</text>
+      <text wx:elif="{{!aiLoading}}" class="ai-badge ai-badge-ai">AI 生成</text>
+    </view>
+    <!-- 骨架屏 -->
+    <view wx:if="{{aiLoading}}" class="skeleton-wrap">
+      <view class="skeleton-line w80" />
+      <view class="skeleton-line w100" />
+      <view class="skeleton-line w60" />
+    </view>
+    <text wx:else class="fun-text">{{aiText}}</text>
+
+    <view class="divider" />
+
+    <!-- 小彩蛋 -->
+    <text class="section-title" style="font-size:28rpx">今日小彩蛋</text>
+    <view class="egg-grid">
+      <view class="egg-item egg-jade">
+        <text class="egg-label">🎨 幸运色</text>
+        <view class="color-row">
+          <view class="color-swatch" style="background:{{luckyColorHex}}" />
+          <text class="egg-value">{{luckyColorName}}</text>
+        </view>
+      </view>
+      <view class="egg-item egg-jade">
+        <text class="egg-label">🔢 幸运数字</text>
+        <text class="egg-value">{{luckyNum}}</text>
+      </view>
+      <view class="egg-item egg-jade">
+        <text class="egg-label">✅ 宜</text>
+        <text class="egg-value">{{yi}}</text>
+      </view>
+      <view class="egg-item egg-red">
+        <text class="egg-label">❌ 忌</text>
+        <text class="egg-value">{{ji}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ⑤ 分享区 -->
+  <view class="share-row" wx:if="{{!readonly}}">
+    <button class="btn-share" open-type="share">📤 分享给好友</button>
+    <button class="btn-save" bindtap="onSave">💾 保存截图</button>
+  </view>
+
+  <!-- 隐藏画布（用于生成分享图） -->
+  <canvas type="2d" id="shareCanvas" class="share-canvas" />
+
+  <!-- 返回首页 -->
+  <view class="home-row">
+    <button class="btn-home" bindtap="onGoHome">← 返回首页</button>
+  </view>
+
+  <!-- 免责声明 -->
+  <view class="disclaimer">
+    <text class="disclaimer-text">⚠️ 本内容基于传统易学文化，由AI生成，仅供娱乐参考，不构成任何决策建议。请理性看待，切勿迷信。身体不适请及时就医，遇到困难请寻求专业帮助。</text>
+  </view>
+
+</scroll-view>

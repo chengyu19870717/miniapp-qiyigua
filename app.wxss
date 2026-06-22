@@ -1,0 +1,67 @@
+page {
+  /* 配色体系 */
+  --bg-main: #1A1A2E;
+  --bg-sub: #16213E;
+  --bg-card: #1E2A45;
+  --color-gold: #D4A843;
+  --color-gold-light: rgba(212, 168, 67, 0.15);
+  --color-text: #F0EDE5;
+  --color-text-sub: #8B8B9E;
+  --color-jade: #5BA88F;
+  --color-red: #C75450;
+  --color-border: rgba(212, 168, 67, 0.25);
+
+  /* 间距 */
+  --gap-xs: 8rpx;
+  --gap-sm: 16rpx;
+  --gap-md: 24rpx;
+  --gap-lg: 32rpx;
+  --gap-xl: 48rpx;
+
+  /* 圆角 */
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-tag: 20rpx;
+  --radius-btn: 16rpx;
+
+  background-color: var(--bg-main);
+  color: var(--color-text);
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1rpx solid var(--color-border);
+  padding: var(--gap-lg);
+}
+
+.gold-text { color: var(--color-gold); }
+.sub-text { color: var(--color-text-sub); }
+.jade-text { color: var(--color-jade); }
+.red-text { color: var(--color-red); }
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--color-gold);
+  margin-bottom: var(--gap-md);
+}
+
+.divider {
+  height: 1rpx;
+  background: var(--color-border);
+  margin: var(--gap-md) 0;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 20rpx;
+  border-radius: var(--radius-tag);
+  font-size: 24rpx;
+}
+
+.tag-jade { background: rgba(91,168,143,0.2); color: var(--color-jade); }
+.tag-red  { background: rgba(199,84,80,0.2);  color: var(--color-red); }
+.tag-gold { background: var(--color-gold-light); color: var(--color-gold); }

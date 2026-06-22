@@ -1,0 +1,87 @@
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg-main);
+  padding: 0 48rpx;
+  box-sizing: border-box;
+}
+
+.bg-glow {
+  position: fixed;
+  top: 20vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600rpx;
+  height: 600rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,168,67,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  font-size: 160rpx;
+  margin-bottom: 32rpx;
+  display: block;
+  filter: drop-shadow(0 0 40rpx rgba(212,168,67,0.5));
+  animation: fadeUp 0.8s ease both;
+}
+
+.brand {
+  font-size: 80rpx;
+  font-weight: bold;
+  color: var(--color-gold);
+  letter-spacing: 12rpx;
+  display: block;
+  margin-bottom: 20rpx;
+  animation: fadeUp 0.8s ease 0.15s both;
+}
+
+.slogan {
+  font-size: 28rpx;
+  color: var(--color-text-sub);
+  letter-spacing: 4rpx;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+
+.bottom {
+  padding-bottom: 80rpx;
+  animation: fadeUp 0.8s ease 0.45s both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.btn-login {
+  width: 100%;
+  height: 96rpx;
+  background: var(--color-gold);
+  color: #1A1A2E;
+  font-size: 34rpx;
+  font-weight: 600;
+  border-radius: var(--radius-btn);
+  border: none;
+  letter-spacing: 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agreement {
+  display: block;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--color-text-sub);
+  margin-top: 24rpx;
+}

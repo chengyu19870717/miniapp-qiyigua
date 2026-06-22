@@ -1,0 +1,12 @@
+# 微信开发者工具本地私有配置（含个人设置，不入库）
+project.private.config.json
+
+# macOS
+.DS_Store
+
+# 编辑器
+.idea/
+.vscode/
+
+# 依赖
+node_modules/

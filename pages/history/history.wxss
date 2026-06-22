@@ -1,0 +1,62 @@
+.page { min-height: 100vh; background: var(--bg-main); }
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 200rpx;
+  gap: 20rpx;
+}
+.empty-icon { font-size: 80rpx; opacity: 0.3; }
+.empty-text { font-size: 32rpx; color: var(--color-text-sub); }
+.empty-sub  { font-size: 24rpx; color: var(--color-text-sub); opacity: 0.6; }
+.empty-btn {
+  margin-top: 40rpx;
+  background: var(--color-gold);
+  color: #1A1A2E;
+  font-size: 28rpx;
+  font-weight: bold;
+  padding: 20rpx 60rpx;
+  border-radius: 48rpx;
+}
+
+.list { height: 100vh; }
+
+.date-header {
+  padding: 20rpx 32rpx 10rpx;
+  font-size: 22rpx;
+  color: var(--color-text-sub);
+  opacity: 0.6;
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid rgba(255,255,255,0.06);
+  gap: 24rpx;
+}
+.record-left { flex-shrink: 0; }
+.record-symbol { font-size: 52rpx; }
+.record-mid { flex: 1; }
+.record-row { display: flex; align-items: center; gap: 16rpx; margin-bottom: 8rpx; }
+.record-name { font-size: 30rpx; color: var(--color-text); font-weight: 600; }
+.record-fortune {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  background: rgba(91,168,143,0.2);
+  color: var(--color-jade);
+}
+.record-fortune.bad {
+  background: rgba(199,84,80,0.2);
+  color: var(--color-red);
+}
+.record-fortune.great {
+  background: rgba(212,168,67,0.2);
+  color: var(--color-gold);
+}
+.record-dir { font-size: 24rpx; color: var(--color-text-sub); }
+.record-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8rpx; flex-shrink: 0; }
+.record-time { font-size: 22rpx; color: var(--color-text-sub); }
+.record-arrow { font-size: 32rpx; color: var(--color-text-sub); }

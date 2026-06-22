@@ -1,0 +1,52 @@
+<view class="page">
+  <!-- 顶部：一日三卦进度 -->
+  <view class="header">
+    <view class="quota-row">
+      <text class="quota-title">一日三卦</text>
+      <view class="dots">
+        <view class="dot {{status.count >= 1 ? 'dot-used' : ''}}" />
+        <view class="dot {{status.count >= 2 ? 'dot-used' : ''}}" />
+        <view class="dot {{status.count >= 3 ? 'dot-used' : ''}}" />
+      </view>
+    </view>
+    <text class="quota-hint" wx:if="{{status.remaining > 0}}">今日还剩 {{status.remaining}} 次  ·  {{countdown}}</text>
+    <text class="quota-hint" wx:else>今日已用完  ·  {{countdown}}</text>
+  </view>
+
+  <!-- 方向卡片网格 -->
+  <view class="grid">
+    <view
+      class="dir-card {{item.used ? 'dir-used' : ''}} {{item.recommended ? 'dir-recommended' : ''}}"
+      wx:for="{{directions}}"
+      wx:key="id"
+      bindtap="onSelect"
+      data-index="{{index}}"
+      hover-class="dir-card-hover"
+      hover-stay-time="80"
+    >
+      <view class="dir-icon">{{item.icon}}</view>
+      <text class="dir-name">{{item.name}}</text>
+      <text class="dir-desc">{{item.desc}}</text>
+      <view
+        class="dir-used-mask"
+        wx:if="{{item.used}}"
+        catchtap="onSelect"
+        data-index="{{index}}"
+      >
+        <text class="dir-used-text">今日已算  查看 ›</text>
+      </view>
+      <view class="dir-locked-mask" wx:if="{{!item.used && status.remaining === 0}}">
+        <text class="dir-locked-text">明日再约</text>
+      </view>
+      <view class="recommended-badge" wx:if="{{item.recommended && !item.used}}">推荐</view>
+    </view>
+  </view>
+
+  <text class="bottom-hint">选择一个方向，开始今日之卦</text>
+
+  <view class="history-entry" bindtap="onGoHistory">
+    <text class="history-icon">📜</text>
+    <text class="history-text">历史卦象</text>
+    <text class="history-arrow">›</text>
+  </view>
+</view>

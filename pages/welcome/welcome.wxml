@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="bg-glow" />
+
+  <view class="hero">
+    <text class="logo">☯</text>
+    <text class="brand">起一卦</text>
+    <text class="slogan">每日一卦，与天地对谈</text>
+  </view>
+
+  <view class="bottom">
+    <button class="btn-login" bindtap="onStart">开始起卦</button>
+    <text class="agreement">娱乐占卜，理性看待，切勿迷信</text>
+  </view>
+</view>

@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/welcome/welcome",
+    "pages/shake/shake",
+    "pages/result/result",
+    "pages/history/history"
+  ],
+  "entryPagePath": "pages/index/index",
+  "window": {
+    "navigationBarBackgroundColor": "#1A1A2E",
+    "navigationBarTitleText": "起一卦",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#1A1A2E",
+    "backgroundTextStyle": "dark",
+    "backgroundColorTop": "#1A1A2E",
+    "backgroundColorBottom": "#1A1A2E"
+  },
+  "permission": {
+    "scope.writePhotosAlbum": {
+      "desc": "保存卦象结果到相册"
+    }
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
